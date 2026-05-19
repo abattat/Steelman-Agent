@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fafaf7;
+  --fg: #1a1a1a;
+  --muted: #6b7280;
+  --accent-a: #1e40af;
+  --accent-b: #b45309;
+  --rule: #e5e7eb;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+.serif {
+  font-family: ui-serif, "Iowan Old Style", "Apple Garamond", Baskerville,
+    Georgia, Cambria, "Times New Roman", Times, serif;
+  font-feature-settings: "kern", "liga", "onum";
+}
+
+/* Citations inside steelman prose */
+.steelman-prose sup {
+  color: var(--accent-a);
+  font-weight: 600;
+  font-size: 0.7em;
+  margin-left: 1px;
+}
+
+.steelman-prose p {
+  margin-bottom: 0.75rem;
+  line-height: 1.7;
+}
+
+/* Disclosure triangle styling */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Pulsing dot for "running" state */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.dot-pulse {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+/* Smooth entry for streamed content */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Soft transitions on interactive elements */
+button {
+  transition: background-color 120ms ease, border-color 120ms ease,
+    color 120ms ease, transform 60ms ease;
+}
